@@ -1,0 +1,90 @@
+name: Releases
+
+on:
+  push:
+    branches: ['**']
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ${{ matrix.runner }}
+    strategy:
+      fail-fast: false
+      matrix:
+        compiler: [msvc, mingw]
+        arch: [x86, x64]
+        config: [Release, Debug]
+        include:
+          - compiler: msvc
+            runner: windows-2022
+          - compiler: mingw
+            runner: ubuntu-24.04
+    env:
+      PRESET: ${{ matrix.compiler }}-${{ matrix.arch }}
+      CONFIG: ${{ matrix.config }}
+      PACKAGE: FlatEngine-${{ matrix.compiler }}-${{ matrix.arch }}-${{ matrix.config }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install MinGW and Ninja
+        if: matrix.compiler == 'mingw'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ninja-build g++-mingw-w64-${{ matrix.arch == 'x86' && 'i686' || 'x86-64' }}
+      - name: Configure
+        run: |
+          if [[ "${{ matrix.compiler }}" == mingw ]]; then
+            cmake --preset "$PRESET" -DCMAKE_BUILD_TYPE="$CONFIG"
+          elif [[ "$CONFIG" == Debug ]]; then
+            cmake --preset "$PRESET" -DCMAKE_MSVC_RUNTIME_LIBRARY=MultiThreadedDebug
+          else
+            cmake --preset "$PRESET"
+          fi
+      - name: Build
+        run: cmake --build "build/$PRESET" --config "$CONFIG" --parallel
+      - name: Package games
+        run: |
+          output="build/$PRESET"
+          if [[ "${{ matrix.compiler }}" == msvc ]]; then
+            output="$output/$CONFIG"
+          fi
+          cmake -E chdir "$output" cmake -E tar cf "$PWD/$PACKAGE.zip" --format=zip PurblePlace.exe MineSweeper.exe Chess.exe Mahjong.exe inkball.exe
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ env.PACKAGE }}
+          path: ${{ env.PACKAGE }}.zip
+          if-no-files-found: error
+
+  release:
+    needs: build
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: FlatEngine-*
+          merge-multiple: true
+      - name: Publish all builds
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          archives=(FlatEngine-{msvc,mingw}-{x86,x64}-{Release,Debug}.zip)
+          for archive in "${archives[@]}"; do unzip -t "$archive"; done
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" "${archives[@]}" --clobber
+          else
+            gh release create "$TAG" "${archives[@]}" --verify-tag --notes ""
+          fi

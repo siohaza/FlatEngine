@@ -1,0 +1,124 @@
+#pragma once
+#include <wchar.h>
+
+namespace ConUI
+{
+extern const wchar_t loaderErrorFormat[];
+extern const wchar_t baseNodeType[];
+extern const wchar_t pathWidth[];
+extern const wchar_t pathSprite[];
+extern const wchar_t concentrationFile[];
+extern const wchar_t pathDesc[];
+extern const wchar_t pathScale[];
+extern const wchar_t pathY[];
+extern const wchar_t pathX[];
+extern const wchar_t labelLoadJarFg[];
+extern const wchar_t labelLoadJarMovieContainer[];
+extern const wchar_t labelLoadJarBkg[];
+extern const wchar_t labelLoadJarBase[];
+extern const wchar_t labelLoadJarContainer[];
+extern const wchar_t labelLoadProgressContainer[];
+extern const wchar_t labelLoadSneakPeekBackground[];
+extern const wchar_t labelLoadSneakPeekContainer[];
+extern const wchar_t labelPeakArea[];
+extern const wchar_t labelLoadTimeBarBkg[];
+extern const wchar_t labelLoadTimeBarContainer[];
+extern const wchar_t pathArcAnimation[];
+extern const wchar_t pathArcFrames[];
+extern const wchar_t pathLidOffSet[];
+extern const wchar_t pathFadeFrame[];
+extern const wchar_t pathProgressMeterIndicators[];
+extern const wchar_t pathYOffSet[];
+extern const wchar_t labelLoadBase[];
+extern const char spriteError[];
+extern const char baseContext[];
+extern const wchar_t missingXml[];
+extern const wchar_t labelLoadSprite[];
+extern const char spriteContext[];
+extern const wchar_t pathCards[];
+extern const wchar_t pathBoardSparks[];
+extern const wchar_t pathSparkFrames[];
+extern const wchar_t pathPlayArea[];
+extern const char containerError[];
+extern const wchar_t pathSneakPeekContainer[];
+extern const wchar_t pathSneakPeekBackground[];
+extern const wchar_t labelLoadSneakSparks[];
+extern const wchar_t pathSneakSparks[];
+extern const wchar_t pathJarContainer[];
+extern const wchar_t labelJarBase[];
+extern const wchar_t pathJarBase[];
+extern const wchar_t labelJarBkg[];
+extern const wchar_t pathJarBkg[];
+extern const wchar_t labelCurJar[];
+extern const wchar_t pathJarFg[];
+extern const wchar_t pathJarMovieContainer[];
+extern const wchar_t pathTimeBarContainer[];
+extern const wchar_t pathTimeBarGreen[];
+extern const wchar_t pathTimeBarBkg[];
+extern const wchar_t labelLoadTimeBarGreenSlice[];
+extern const wchar_t labelLoadTimeBarRedlice[];
+extern const wchar_t pathTimeBarRed[];
+extern const wchar_t pathProgressMeterContainer[];
+extern const wchar_t labelLoadProfessorContainer[];
+extern const wchar_t pathProfessorContainer[];
+extern const wchar_t labelLoadButton[];
+extern const char buttonContext[];
+extern const wchar_t labelLoadToken[];
+extern const wchar_t tokenAccessName[];
+extern const wchar_t buttonName[];
+extern const wchar_t pathTokens[];
+extern const wchar_t animationError[];
+extern const wchar_t labelLoadMovie[];
+extern const char movieXmlError[];
+extern const wchar_t pathMovie[];
+extern const wchar_t pathProfessorEnter[];
+extern const wchar_t pathProfessorLose[];
+extern const wchar_t pathProfessorWin[];
+extern const wchar_t pathProfessorExit[];
+extern const wchar_t pathProfessorTalk[];
+extern const wchar_t pathProfessorIdle[];
+extern const wchar_t pathBonusTile[];
+extern const wchar_t pathSneakMovie[];
+}
+
+namespace SettingsXml
+{
+extern const wchar_t versionPath[];
+extern const wchar_t invalidVersion[];
+extern const wchar_t readContext[];
+extern const wchar_t tipsPath[];
+extern const wchar_t soundPath[];
+extern const wchar_t animationsPath[];
+extern const wchar_t autoLoadPath[];
+extern const wchar_t autoSavePath[];
+extern const wchar_t introTipPath[];
+extern const wchar_t versionKey[];
+extern const wchar_t versionError[];
+extern const wchar_t writeContext[];
+extern const wchar_t tipsKey[];
+extern const wchar_t tipsError[];
+extern const wchar_t soundKey[];
+extern const wchar_t soundError[];
+extern const wchar_t animationsKey[];
+extern const wchar_t animationsError[];
+extern const wchar_t autoLoadKey[];
+extern const wchar_t autoLoadError[];
+extern const wchar_t autoSaveKey[];
+extern const wchar_t autoSaveError[];
+extern const wchar_t introTipKey[];
+extern const wchar_t introTipError[];
+extern const wchar_t rootName[];
+extern const wchar_t appendError[];
+extern const wchar_t saveError[];
+}
+
+extern const wchar_t emptyPath[];
+extern wchar_t defaultFont[];
+extern const wchar_t loadingScreenPath[];
+extern const double percentScale;
+extern const float halfFlip;
+extern const wchar_t cardFaceFormat[];
+extern const wchar_t bonusFaceFormat[];
+extern const wchar_t xmlTrue[];
+extern const wchar_t xmlFalse[];
+extern const wchar_t tagInt[];
